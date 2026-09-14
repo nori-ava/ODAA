@@ -34,82 +34,52 @@ By leveraging GitHub Copilot, migration rules, templates, and assessment outputs
 
 ## Repository Structure
 
-### Assessment-report/
+```text
+ODAA/
+├─ Assessment/
+│  ├─ README.md
+│  ├─ input/
+│  ├─ output/
+│  ├─ rules/
+│  └─ templates/
+├─ POC/
+│  └─ oracle-migration-demo/
+│     ├─ README.md
+│     ├─ assessment/
+│     ├─ migration/
+│     └─ validation/
+├─ Diagram/
+├─ ODAA.code-workspace
+├─ README.md
+```
 
-Generates Assessment Reports from customer assessment inputs.
+### Assessment/
 
-#### Input
+Assessment deliverables and source data for report generation.
 
-- Customer interview results
-- CPAT output
-- DMS output
-- Assessment rules
-- Assessment templates
+- `input/`: customer interview results, CPAT output, DMS assessment, DB inventory, and target environment information
+- `output/`: generated assessment reports and final assessment documents
+- `rules/`: assessment criteria and evaluation rules
+- `templates/`: report and document templates
+- `README.md`: assessment workflow overview
 
-#### Output
+### POC/
 
-- Assessment Report
-- Findings and recommendations
-- Target architecture recommendations
+Proof-of-concept migration assets and demo scripts.
 
----
+- `oracle-migration-demo/`: sample migration flow using ZDM and validation scripts
+- `assessment/`: assessment artifacts for the demo
+- `migration/`: pre-migration checks, response file, and migration scripts
+- `validation/`: post-migration validation SQL and shell scripts
 
-### migration/
+### Diagram/
 
-Generates migration artifacts based on assessment outputs.
+Storage for architecture diagrams and related visual assets.
 
-#### Input
+### Root files
 
-- Assessment Report
-- Customer requirements
-- Source environment information
-- Migration standards and rules
-
-#### Output
-
-- Pre-Migration Check Scripts
-- ZDM Response Files
-- Migration Execution Scripts
-- Validation Scripts
-- Migration Runbooks
-
----
-
-### templates/
-
-Shared templates used by all modules.
-
-Examples:
-
-- Assessment Report Templates
-- Migration Runbook Templates
-- Architecture Templates
-
----
-
-### rules/
-
-Migration and assessment rules.
-
-Examples:
-
-- Assessment Rules
-- Migration Standards
-- Validation Rules
-- Best Practices
-
----
-
-### .github/
-
-Repository-specific GitHub Copilot instructions and prompts.
-
-Examples:
-
-- Coding Standards
-- Prompt Templates
-- Agent Instructions
-- Repository Guidance
+- `README.md`: repository overview and project guidance
+- `ODAA.code-workspace`: VS Code workspace configuration
 
 ## End-to-End Workflow
 
