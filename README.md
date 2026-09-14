@@ -34,7 +34,7 @@ By leveraging GitHub Copilot, migration rules, templates, and assessment outputs
 
 ## Repository Structure
 
-### assessment-report/
+### Assessment-report/
 
 Generates Assessment Reports from customer assessment inputs.
 
