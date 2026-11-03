@@ -1,0 +1,98 @@
+Ora2Pg v25.0 - Database Migration Report
+Version	Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Schema	ALL (AGGREGATE: 52 schemas / 3 PDBs)
+Size	1200000.00 MB
+
+Object	Number	Invalid	Estimated cost	Comments	Details
+DATABASE LINK	4	0	12.0	Foreign database access requires a target connectivity design.	Links: CRM_LINK, PRODUCT_LINK, PRICE_LINK, ORG_LINK. All read-only under the assessment assumptions. Remote access replacement, privileges and data freshness require review.
+DIRECTORY	2	0	4.0	External file access needs manual review.	EXPORT_DIR, IMPORT_DIR. Used by database-side file operations; operating-system paths and access must be redesigned.
+FUNCTION	40	0	100.0	Function conversion requires result and exception validation.	Representative routine costs: sales.get_bonus: 12; sales.calc_discount: 8; sales.normalize_customer_code: 6. Remaining 37 routines: 74 units combined. Review numeric precision, NULL/empty-string semantics, date arithmetic and exception behavior.
+INDEX	6300	0	400.0	Index definitions and expressions require target-specific review.	180 expression/design review candidates among 6300 indexes. Representative objects: sales.idx_customer_upper_name, sales.idx_order_month. Review function expressions, operator behavior and execution plans; an index conversion is not a performance pass.
+JOB	8	0	40.0	Job execution and scheduling require a target implementation.	Jobs include SALES.DAILY_CLOSE and SALES.EXPORT_SALES. 8 database jobs; these are included in the 35 application batch jobs. DBMS_SCHEDULER calls, calendars, retries and job dependencies require replacement or redesign.
+MATERIALIZED VIEW	6	0	30.0	Refresh behavior and data freshness require review.	Objects include SALES.MV_DAILY_SALES and SALES.MV_CUSTOMER_BALANCE. Refresh behavior and dependencies must be reviewed; equivalent refresh freshness and duration have not been tested.
+PACKAGE BODY	12	0	500.0	Package routines require conversion and caller adjustments.	Representative routine costs: sales.pkg_order.confirm_order: 80; sales.pkg_order.cancel_order: 45; sales.pkg_export.export_sales: 65; sales.pkg_close.run: 50. Other package routines: 260 units combined. Package state, exception mapping, transaction boundaries and UTL_FILE dependencies require manual review.
+PROCEDURE	60	0	220.0	Stored procedure conversion requires transaction and exception review.	Representative routine costs: sales.close_sales_day: 30; sales.sync_customer_master: 24; sales.rebuild_sales_summary: 16. Remaining 57 standalone procedures: 150 units combined. Review DB link use, dynamic SQL, exception handling and commit boundaries.
+SEQUENCE	120	0	12.0	Sequence use and application key generation require validation.	Objects include SALES.ORDER_SEQ and SALES.INVOICE_SEQ. Review NEXTVAL/CURRVAL usage, generated-key retrieval, trigger dependencies and concurrent inserts.
+TABLE	4820	0	482.0	Table definitions require data type and constraint validation.	85 tables require type/semantic review. Representative columns: SALES.ORDERS.DISCOUNT_AMOUNT (NUMBER), SALES.ORDERS.ORDER_DATE (DATE), SALES.CUSTOMERS.CUSTOMER_CODE (VARCHAR2), SALES.EXPORT_HISTORY.FILE_BODY (CLOB). Review scale/range, time component, empty strings, length semantics and LOB handling. 4820 tables and 1.2 TB are inventory values, not validated migration throughput.
+TRIGGER	50	0	100.0	Trigger conversion requires execution-order and concurrency tests.	Representative trigger costs: sales.trg_orders_bi: 10; sales.trg_stock_audit: 14; sales.trg_invoice_bi: 8. Remaining 47 triggers: 68 units combined. 10 triggers in total require manual changes. Review sequence use, row-level behavior and transaction side effects.
+VIEW	180	0	20.0	Views may contain database-specific SQL.	Representative view costs: sales.v_order_search: 4; sales.v_customer_balance: 3; sales.v_monthly_sales: 3. Remaining 177 views: 10 units combined. 22 views require manual review of Oracle-specific expressions, hierarchy queries and result semantics.
+
+Total	11602	0	1920.00
+1920.00 cost migration units: 9600 minutes / 160 hours / 23 person-day(s), rounded up at 7 hours per day.
+The migration unit was set to 5 minute(s).
+Migration level : C-5
+
+C: code rewriting, above the configured person-day threshold for this assessment.
+5: stored routines/triggers needing manual code review or rewriting.
+
+
+Details of cost assessment per function (selected entries)
+Function sales.get_bonus total estimated cost: 12
+	SIZE => 4
+	TEST => 2
+	TO_NUMBER => 2
+Function sales.calc_discount total estimated cost: 8
+	SIZE => 2
+	TEST => 2
+	DECODE => 2
+Function sales.normalize_customer_code total estimated cost: 6
+	SIZE => 2
+	TEST => 1
+	NVL => 2
+
+Details of cost assessment per procedure (selected entries)
+Procedure sales.close_sales_day total estimated cost: 30
+	SIZE => 10
+	TEST => 5
+	EXECUTE IMMEDIATE => 2
+Procedure sales.sync_customer_master total estimated cost: 24
+	SIZE => 8
+	TEST => 4
+	DATABASE LINK => 1
+Procedure sales.rebuild_sales_summary total estimated cost: 16
+	SIZE => 5
+	TEST => 3
+	MERGE => 1
+
+Details of cost assessment per package function (selected entries)
+Package Function sales.pkg_order.confirm_order total estimated cost: 80
+	SIZE => 24
+	TEST => 12
+	EXECUTE IMMEDIATE => 3
+Package Function sales.pkg_order.cancel_order total estimated cost: 45
+	SIZE => 15
+	TEST => 8
+	RAISE_APPLICATION_ERROR => 2
+Package Function sales.pkg_export.export_sales total estimated cost: 65
+	SIZE => 20
+	TEST => 10
+	UTL_FILE => 4
+Package Function sales.pkg_close.run total estimated cost: 50
+	SIZE => 16
+	TEST => 8
+	DBMS_SCHEDULER => 2
+
+Details of cost assessment per trigger (selected entries)
+Trigger sales.trg_orders_bi total estimated cost: 10
+	SIZE => 3
+	TEST => 2
+	NEXTVAL => 1
+Trigger sales.trg_stock_audit total estimated cost: 14
+	SIZE => 4
+	TEST => 3
+Trigger sales.trg_invoice_bi total estimated cost: 8
+	SIZE => 2
+	TEST => 2
+	NEXTVAL => 1
+
+Details of cost assessment per view (selected entries)
+View sales.v_order_search total estimated cost: 4
+	SIZE => 1
+	ROWNUM => 1
+View sales.v_customer_balance total estimated cost: 3
+	SIZE => 1
+	NVL => 1
+View sales.v_monthly_sales total estimated cost: 3
+	SIZE => 1
+	TO_CHAR => 1
+

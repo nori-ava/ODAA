@@ -1,0 +1,109 @@
+{
+  "ora2pg version": 25.0,
+  "Version": "Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production",
+  "Schema": "ALL (AGGREGATE: 52 schemas / 3 PDBs)",
+  "Size": "1200000.00 MB",
+  "objects": [
+    {
+      "object": "DATABASE LINK",
+      "number": 4,
+      "invalid": 0,
+      "cost value": 12.0,
+      "comment": "Foreign database access requires a target connectivity design.",
+      "details": "Links: CRM_LINK, PRODUCT_LINK, PRICE_LINK, ORG_LINK. All read-only under the assessment assumptions. Remote access replacement, privileges and data freshness require review."
+    },
+    {
+      "object": "DIRECTORY",
+      "number": 2,
+      "invalid": 0,
+      "cost value": 4.0,
+      "comment": "External file access needs manual review.",
+      "details": "EXPORT_DIR, IMPORT_DIR. Used by database-side file operations; operating-system paths and access must be redesigned."
+    },
+    {
+      "object": "FUNCTION",
+      "number": 40,
+      "invalid": 0,
+      "cost value": 100.0,
+      "comment": "Function conversion requires result and exception validation.",
+      "details": "Representative routine costs: sales.get_bonus: 12; sales.calc_discount: 8; sales.normalize_customer_code: 6. Remaining 37 routines: 74 units combined. Review numeric precision, NULL/empty-string semantics, date arithmetic and exception behavior."
+    },
+    {
+      "object": "INDEX",
+      "number": 6300,
+      "invalid": 0,
+      "cost value": 400.0,
+      "comment": "Index definitions and expressions require target-specific review.",
+      "details": "180 expression/design review candidates among 6300 indexes. Representative objects: sales.idx_customer_upper_name, sales.idx_order_month. Review function expressions, operator behavior and execution plans; an index conversion is not a performance pass."
+    },
+    {
+      "object": "JOB",
+      "number": 8,
+      "invalid": 0,
+      "cost value": 40.0,
+      "comment": "Job execution and scheduling require a target implementation.",
+      "details": "Jobs include SALES.DAILY_CLOSE and SALES.EXPORT_SALES. 8 database jobs; these are included in the 35 application batch jobs. DBMS_SCHEDULER calls, calendars, retries and job dependencies require replacement or redesign."
+    },
+    {
+      "object": "MATERIALIZED VIEW",
+      "number": 6,
+      "invalid": 0,
+      "cost value": 30.0,
+      "comment": "Refresh behavior and data freshness require review.",
+      "details": "Objects include SALES.MV_DAILY_SALES and SALES.MV_CUSTOMER_BALANCE. Refresh behavior and dependencies must be reviewed; equivalent refresh freshness and duration have not been tested."
+    },
+    {
+      "object": "PACKAGE BODY",
+      "number": 12,
+      "invalid": 0,
+      "cost value": 500.0,
+      "comment": "Package routines require conversion and caller adjustments.",
+      "details": "Representative routine costs: sales.pkg_order.confirm_order: 80; sales.pkg_order.cancel_order: 45; sales.pkg_export.export_sales: 65; sales.pkg_close.run: 50. Other package routines: 260 units combined. Package state, exception mapping, transaction boundaries and UTL_FILE dependencies require manual review."
+    },
+    {
+      "object": "PROCEDURE",
+      "number": 60,
+      "invalid": 0,
+      "cost value": 220.0,
+      "comment": "Stored procedure conversion requires transaction and exception review.",
+      "details": "Representative routine costs: sales.close_sales_day: 30; sales.sync_customer_master: 24; sales.rebuild_sales_summary: 16. Remaining 57 standalone procedures: 150 units combined. Review DB link use, dynamic SQL, exception handling and commit boundaries."
+    },
+    {
+      "object": "SEQUENCE",
+      "number": 120,
+      "invalid": 0,
+      "cost value": 12.0,
+      "comment": "Sequence use and application key generation require validation.",
+      "details": "Objects include SALES.ORDER_SEQ and SALES.INVOICE_SEQ. Review NEXTVAL/CURRVAL usage, generated-key retrieval, trigger dependencies and concurrent inserts."
+    },
+    {
+      "object": "TABLE",
+      "number": 4820,
+      "invalid": 0,
+      "cost value": 482.0,
+      "comment": "Table definitions require data type and constraint validation.",
+      "details": "85 tables require type/semantic review. Representative columns: SALES.ORDERS.DISCOUNT_AMOUNT (NUMBER), SALES.ORDERS.ORDER_DATE (DATE), SALES.CUSTOMERS.CUSTOMER_CODE (VARCHAR2), SALES.EXPORT_HISTORY.FILE_BODY (CLOB). Review scale/range, time component, empty strings, length semantics and LOB handling. 4820 tables and 1.2 TB are inventory values, not validated migration throughput."
+    },
+    {
+      "object": "TRIGGER",
+      "number": 50,
+      "invalid": 0,
+      "cost value": 100.0,
+      "comment": "Trigger conversion requires execution-order and concurrency tests.",
+      "details": "Representative trigger costs: sales.trg_orders_bi: 10; sales.trg_stock_audit: 14; sales.trg_invoice_bi: 8. Remaining 47 triggers: 68 units combined. 10 triggers in total require manual changes. Review sequence use, row-level behavior and transaction side effects."
+    },
+    {
+      "object": "VIEW",
+      "number": 180,
+      "invalid": 0,
+      "cost value": 20.0,
+      "comment": "Views may contain database-specific SQL.",
+      "details": "Representative view costs: sales.v_order_search: 4; sales.v_customer_balance: 3; sales.v_monthly_sales: 3. Remaining 177 views: 10 units combined. 22 views require manual review of Oracle-specific expressions, hierarchy queries and result semantics."
+    }
+  ],
+  "total number": 11602,
+  "total invalid": 0,
+  "total cost": 1920.0,
+  "human days cost": "23 person-day(s)",
+  "migration level": "C-5"
+}

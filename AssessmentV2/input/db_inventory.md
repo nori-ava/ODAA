@@ -1,0 +1,159 @@
+# Database Inventory
+
+- System Name: Sales Management System
+- Database Name: PRODDB
+- DB Unique Name: PRODDB
+- Oracle Version: Oracle Database 19c
+- Edition: Enterprise Edition
+- Release Update: 19.23
+- OS: Oracle Linux 8
+- CPU: 8 vCPU
+- Database Size: 1.2 TB
+- Character Set: AL32UTF8
+- NCHAR Character Set: AL16UTF16
+- Architecture: CDB
+- PDB Count: 3
+- Instance Type: Single Instance
+- ARCHIVELOG: Enabled
+- FORCE LOGGING: Enabled
+- TDE: Enabled
+- ASM: Yes
+- Data Guard: No
+- GoldenGate: No
+
+## Database Usage
+
+- Schema Count: 52
+- Table Count: 4,820
+- Index Count: 6,300
+- Daily Data Growth: 5 GB
+- Batch Window: 01:00-04:00
+- Backup: RMAN
+- Maintenance Window: Sunday 01:00-09:00
+
+## 対象スコープと明細
+
+- 対象Database：PRODDB。
+- PDB：SALES_PDB、MASTER_PDB、AUDIT_PDB。
+- Schema：SALES系20、MASTER系16、AUDIT系16、計52。全名称は下表に記載。
+- Object種別総数はOra2Pgと一致。全11602 Objectの明細は未掲載。
+
+## Scheduler／Batch件数の整合
+
+| 資料 | DB内Job | 業務Batch全体 | 共通対象 |
+| --- | --- | --- | --- |
+| CPAT | Enabled 8件 | 対象外 | JOB-001～008 |
+| DMS | Enabled 8件 | 対象外 | JOB-001～008 |
+| Ora2Pg | 8件 | 対象外 | JOB-001～008 |
+| Application | 8件 | 35件＝DB内8＋外部27 | BATCH-001～035 |
+
+
+## 共通明細
+
+対象明細は以下の表、CPAT・DMSの各ファイル、および`application_assessment.md`第12章（Ora2Pg関連の注記・DB Link・DIRECTORY明細）に記載する。
+
+- DB内Job8件のPDB、Schema、Job名、Enabled状態、業務Batch ID、実行対象、依存
+- 業務Batch35件の実行基盤とDB Job対応
+- 権限レビュー16ユーザー、Export外Grant6件
+- DB Link4本、DIRECTORY2件
+- Timezone1件、重複Index2組、Resource Manager Plan1件
+
+DB Linkは参照専用。代替方式は仮案であり鮮度・契約は未合意。
+ジョブスケジュール、実行時間、PDB横断依存の完全性、性能は未検証。
+
+## PDB／Schema一覧
+
+| PDB | Schema |
+| --- | --- |
+| SALES_PDB | SALES |
+| MASTER_PDB | MASTER |
+| AUDIT_PDB | AUDIT |
+| SALES_PDB | SALES_AUX_01 |
+| SALES_PDB | SALES_AUX_02 |
+| SALES_PDB | SALES_AUX_03 |
+| SALES_PDB | SALES_AUX_04 |
+| SALES_PDB | SALES_AUX_05 |
+| SALES_PDB | SALES_AUX_06 |
+| SALES_PDB | SALES_AUX_07 |
+| SALES_PDB | SALES_AUX_08 |
+| SALES_PDB | SALES_AUX_09 |
+| SALES_PDB | SALES_AUX_10 |
+| SALES_PDB | SALES_AUX_11 |
+| SALES_PDB | SALES_AUX_12 |
+| SALES_PDB | SALES_AUX_13 |
+| SALES_PDB | SALES_AUX_14 |
+| SALES_PDB | SALES_AUX_15 |
+| SALES_PDB | SALES_AUX_16 |
+| SALES_PDB | SALES_AUX_17 |
+| SALES_PDB | SALES_AUX_18 |
+| SALES_PDB | SALES_AUX_19 |
+| MASTER_PDB | MASTER_AUX_01 |
+| MASTER_PDB | MASTER_AUX_02 |
+| MASTER_PDB | MASTER_AUX_03 |
+| MASTER_PDB | MASTER_AUX_04 |
+| MASTER_PDB | MASTER_AUX_05 |
+| MASTER_PDB | MASTER_AUX_06 |
+| MASTER_PDB | MASTER_AUX_07 |
+| MASTER_PDB | MASTER_AUX_08 |
+| MASTER_PDB | MASTER_AUX_09 |
+| MASTER_PDB | MASTER_AUX_10 |
+| MASTER_PDB | MASTER_AUX_11 |
+| MASTER_PDB | MASTER_AUX_12 |
+| MASTER_PDB | MASTER_AUX_13 |
+| MASTER_PDB | MASTER_AUX_14 |
+| MASTER_PDB | MASTER_AUX_15 |
+| AUDIT_PDB | AUDIT_AUX_01 |
+| AUDIT_PDB | AUDIT_AUX_02 |
+| AUDIT_PDB | AUDIT_AUX_03 |
+| AUDIT_PDB | AUDIT_AUX_04 |
+| AUDIT_PDB | AUDIT_AUX_05 |
+| AUDIT_PDB | AUDIT_AUX_06 |
+| AUDIT_PDB | AUDIT_AUX_07 |
+| AUDIT_PDB | AUDIT_AUX_08 |
+| AUDIT_PDB | AUDIT_AUX_09 |
+| AUDIT_PDB | AUDIT_AUX_10 |
+| AUDIT_PDB | AUDIT_AUX_11 |
+| AUDIT_PDB | AUDIT_AUX_12 |
+| AUDIT_PDB | AUDIT_AUX_13 |
+| AUDIT_PDB | AUDIT_AUX_14 |
+| AUDIT_PDB | AUDIT_AUX_15 |
+
+## 業務Batch全35件の対応
+
+| Batch ID | 名称 | 実行基盤 | DB Job ID | Window |
+| --- | --- | --- | --- | --- |
+| BATCH-001 | DAILY_CLOSE | DATABASE | JOB-001 | 01:00-04:00 |
+| BATCH-002 | EXPORT_SALES | DATABASE | JOB-002 | 01:00-04:00 |
+| BATCH-003 | SYNC_CUSTOMER_MASTER | DATABASE | JOB-003 | 01:00-04:00 |
+| BATCH-004 | REBUILD_SALES_SUMMARY | DATABASE | JOB-004 | 01:00-04:00 |
+| BATCH-005 | REFRESH_DAILY_SALES | DATABASE | JOB-005 | 01:00-04:00 |
+| BATCH-006 | REFRESH_CUSTOMER_BALANCE | DATABASE | JOB-006 | 01:00-04:00 |
+| BATCH-007 | IMPORT_MASTER | DATABASE | JOB-007 | 01:00-04:00 |
+| BATCH-008 | ARCHIVE_EXPORT_HISTORY | DATABASE | JOB-008 | 01:00-04:00 |
+| BATCH-009 | EXTERNAL_BATCH_01 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-010 | EXTERNAL_BATCH_02 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-011 | EXTERNAL_BATCH_03 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-012 | EXTERNAL_BATCH_04 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-013 | EXTERNAL_BATCH_05 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-014 | EXTERNAL_BATCH_06 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-015 | EXTERNAL_BATCH_07 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-016 | EXTERNAL_BATCH_08 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-017 | EXTERNAL_BATCH_09 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-018 | EXTERNAL_BATCH_10 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-019 | EXTERNAL_BATCH_11 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-020 | EXTERNAL_BATCH_12 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-021 | EXTERNAL_BATCH_13 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-022 | EXTERNAL_BATCH_14 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-023 | EXTERNAL_BATCH_15 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-024 | EXTERNAL_BATCH_16 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-025 | EXTERNAL_BATCH_17 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-026 | EXTERNAL_BATCH_18 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-027 | EXTERNAL_BATCH_19 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-028 | EXTERNAL_BATCH_20 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-029 | EXTERNAL_BATCH_21 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-030 | EXTERNAL_BATCH_22 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-031 | EXTERNAL_BATCH_23 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-032 | EXTERNAL_BATCH_24 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-033 | EXTERNAL_BATCH_25 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-034 | EXTERNAL_BATCH_26 | EXTERNAL | 対象外 | 01:00-04:00 |
+| BATCH-035 | EXTERNAL_BATCH_27 | EXTERNAL | 対象外 | 01:00-04:00 |
