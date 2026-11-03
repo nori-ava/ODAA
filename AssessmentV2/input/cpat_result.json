@@ -1,0 +1,444 @@
+{
+  "overallStatus": "Review Required",
+  "summary": {
+    "checks": 4,
+    "schemas": 52
+  },
+  "findings": [
+    {
+      "check": "Users Privilege",
+      "severity": "Review Required",
+      "count": 16,
+      "description": "Users require privilege review before migration.",
+      "finding_id": "CPAT-001",
+      "count_unit": "User",
+      "affected_objects": [
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-001",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_01"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-002",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_02"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-003",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_03"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-004",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_04"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-005",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_05"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-006",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_06"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-007",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_07"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-008",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "SALES_PDB",
+          "username": "APP_USER_08"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-009",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "MASTER_PDB",
+          "username": "APP_USER_09"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-010",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "MASTER_PDB",
+          "username": "APP_USER_10"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-011",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "MASTER_PDB",
+          "username": "APP_USER_11"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-012",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "MASTER_PDB",
+          "username": "APP_USER_12"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-013",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "AUDIT_PDB",
+          "username": "APP_USER_13"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-014",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "AUDIT_PDB",
+          "username": "APP_USER_14"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-015",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "AUDIT_PDB",
+          "username": "APP_USER_15"
+        },
+        {
+          "status": "対応・実機検証未実施",
+          "review_reason": "広範な参照権限を必要ObjectへのGrantに置き換える前提を検証",
+          "id": "USR-016",
+          "source_privileges": [
+            "CREATE SESSION",
+            "SELECT ANY TABLE"
+          ],
+          "pdb": "AUDIT_PDB",
+          "username": "APP_USER_16"
+        }
+      ],
+      "required_action": "対象ユーザーと権限を棚卸しし、Targetでの必要権限と移行手順を確認する",
+      "completion_criteria": "対象全件の権限確認と、代表業務のアクセス試験が完了している",
+      "status": "未確認",
+      "related_findings": []
+    },
+    {
+      "check": "Non-Exported Object Grants",
+      "severity": "Review Required",
+      "count": 6,
+      "description": "Object grants not included in export were detected.",
+      "finding_id": "CPAT-002",
+      "count_unit": "Object Grant",
+      "affected_objects": [
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "ORDERS",
+          "owner": "SALES",
+          "included_in_export": false,
+          "grantee": "APP_USER_01",
+          "privilege": "SELECT",
+          "id": "GRT-001",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "STOCK",
+          "owner": "SALES",
+          "included_in_export": false,
+          "grantee": "APP_USER_02",
+          "privilege": "SELECT",
+          "id": "GRT-002",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "PKG_ORDER",
+          "owner": "SALES",
+          "included_in_export": false,
+          "grantee": "APP_USER_03",
+          "privilege": "EXECUTE",
+          "id": "GRT-003",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "PKG_CLOSE",
+          "owner": "SALES",
+          "included_in_export": false,
+          "grantee": "APP_USER_04",
+          "privilege": "EXECUTE",
+          "id": "GRT-004",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "CUSTOMERS",
+          "owner": "MASTER",
+          "included_in_export": false,
+          "grantee": "APP_USER_09",
+          "privilege": "SELECT",
+          "id": "GRT-005",
+          "pdb": "MASTER_PDB"
+        },
+        {
+          "status": "再作成・実機検証未実施",
+          "object": "STOCK_AUDIT",
+          "owner": "AUDIT",
+          "included_in_export": false,
+          "grantee": "APP_USER_13",
+          "privilege": "SELECT",
+          "id": "GRT-006",
+          "pdb": "AUDIT_PDB"
+        }
+      ],
+      "required_action": "Export対象外Grantを特定し、必要なGrantの再作成手順と確認方法を定義する",
+      "completion_criteria": "対象全件の必要権限がTargetで確認されている",
+      "status": "未確認",
+      "related_findings": [
+        "DMS-001"
+      ],
+      "deduplication_note": "DMS-001と対象明細を照合し、同一Grantの対応工数を二重計上しない"
+    },
+    {
+      "check": "Timezone Version",
+      "severity": "Review Required",
+      "count": 1,
+      "description": "Timezone version requires review.",
+      "finding_id": "CPAT-003",
+      "count_unit": "Database Timezone Review",
+      "affected_objects": [
+        {
+          "status": "日時データ影響・対応要否未検証",
+          "target_service_verified": false,
+          "source_version": 32,
+          "id": "TZ-001",
+          "scope": "PRODDB",
+          "comparison_target_version": 42
+        }
+      ],
+      "required_action": "SourceとTargetのTimezone Versionおよび日時データへの影響を確認する",
+      "completion_criteria": "Version差の対応要否と日時データの確認結果が記録されている",
+      "status": "未確認",
+      "related_findings": []
+    },
+    {
+      "check": "Enabled Scheduler Jobs",
+      "severity": "Review Suggested",
+      "count": 8,
+      "description": "Enabled scheduler jobs were detected.",
+      "finding_id": "CPAT-004",
+      "count_unit": "Scheduler Job",
+      "affected_objects": [
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-001",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.DAILY_CLOSE",
+          "dms_in_scope": true,
+          "action": "SALES.PKG_CLOSE.RUN",
+          "id": "JOB-001",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": "JOB-001",
+          "enabled": true,
+          "batch_id": "BATCH-002",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.EXPORT_SALES",
+          "dms_in_scope": true,
+          "action": "SALES.PKG_EXPORT.EXPORT_SALES",
+          "id": "JOB-002",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-003",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.SYNC_CUSTOMER_MASTER",
+          "dms_in_scope": true,
+          "action": "SALES.SYNC_CUSTOMER_MASTER",
+          "id": "JOB-003",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-004",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.REBUILD_SALES_SUMMARY",
+          "dms_in_scope": true,
+          "action": "SALES.REBUILD_SALES_SUMMARY",
+          "id": "JOB-004",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-005",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "MATERIALIZED_VIEW_REFRESH",
+          "schema": "SALES",
+          "name": "SALES.REFRESH_DAILY_SALES",
+          "dms_in_scope": true,
+          "action": "SALES.MV_DAILY_SALES",
+          "id": "JOB-005",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-006",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "MATERIALIZED_VIEW_REFRESH",
+          "schema": "SALES",
+          "name": "SALES.REFRESH_CUSTOMER_BALANCE",
+          "dms_in_scope": true,
+          "action": "SALES.MV_CUSTOMER_BALANCE",
+          "id": "JOB-006",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-007",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.IMPORT_MASTER",
+          "dms_in_scope": true,
+          "action": "SALES.IMPORT_MASTER",
+          "id": "JOB-007",
+          "pdb": "SALES_PDB"
+        },
+        {
+          "depends_on": null,
+          "enabled": true,
+          "batch_id": "BATCH-008",
+          "cpat_in_scope": true,
+          "ora2pg_in_scope": true,
+          "scheduler": "DBMS_SCHEDULER",
+          "schedule": "01:00-04:00。詳細スケジュール要確認",
+          "action_type": "STORED_PROCEDURE",
+          "schema": "SALES",
+          "name": "SALES.ARCHIVE_EXPORT_HISTORY",
+          "dms_in_scope": true,
+          "action": "SALES.ARCHIVE_EXPORT_HISTORY",
+          "id": "JOB-008",
+          "pdb": "SALES_PDB"
+        }
+      ],
+      "required_action": "明細JOB-001～008を基に停止・再開・二重実行防止の対応量を評価する。実機検証は未実施",
+      "completion_criteria": "対象範囲と件数差が解決し、停止・再開手順と実行試験が完了している",
+      "status": "未確認",
+      "related_findings": [
+        "DMS-003",
+        "APP-006"
+      ],
+      "consistency_note": "データではDB Job8件をCPAT・DMS・Ora2Pgで共通化。業務Batch35件は外部27件＋DB内8件"
+    }
+  ]
+}
